@@ -1,0 +1,215 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #3a7d44;
+  --green-light: #e8f5e9;
+  --green-dark: #2e6438;
+  --sidebar-w: 220px;
+  --red: #c0392b;
+  --gray: #6c757d;
+  --border: #dee2e6;
+  --text: #212529;
+  --bg: #f8f9fa;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+
+/* ── Login ── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--green-light), #fff);
+}
+.login-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.1);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 380px;
+}
+.login-card h1 { color: var(--green); margin-bottom: 1.5rem; text-align: center; font-size: 1.6rem; }
+.login-card .logo { text-align: center; font-size: 2.5rem; margin-bottom: .5rem; }
+
+/* ── Layout ── */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.sidebar-brand {
+  padding: 1.2rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.sidebar nav { flex: 1; padding: .5rem 0; }
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+  font-size: .95rem;
+  transition: background .15s;
+}
+.sidebar nav a:hover, .sidebar nav a.active { background: rgba(255,255,255,.15); color: #fff; }
+.sidebar-footer { padding: 1rem; border-top: 1px solid rgba(255,255,255,.15); }
+.sidebar-footer form button {
+  width: 100%;
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  padding: .6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: background .15s;
+}
+.sidebar-footer form button:hover { background: rgba(255,255,255,.25); }
+
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: auto; }
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: .9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar h2 { font-size: 1.1rem; color: var(--text); }
+
+.page-body { padding: 1.5rem; }
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.card-header h3 { font-size: 1rem; }
+
+/* ── Forms ── */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: .9rem; margin-bottom: .35rem; font-weight: 500; }
+.form-control {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .15s;
+}
+.form-control:focus { border-color: var(--green); }
+textarea.form-control { resize: vertical; min-height: 100px; }
+select.form-control { cursor: pointer; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: .88; }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-secondary { background: var(--gray); color: #fff; }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-sm { padding: .35rem .75rem; font-size: .82rem; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+.btn-outline:hover { background: var(--green); color: #fff; }
+
+/* ── Table ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { background: var(--green-light); color: var(--green-dark); font-weight: 600; text-align: left; padding: .65rem .85rem; border-bottom: 2px solid var(--border); }
+td { padding: .6rem .85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: .25rem .6rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.badge-new { background: #e3f2fd; color: #1565c0; }
+.badge-open { background: #fff3e0; color: #e65100; }
+.badge-done { background: #e8f5e9; color: #2e7d32; }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  gap: .4rem;
+  list-style: none;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.pagination a, .pagination span {
+  display: inline-block;
+  padding: .4rem .8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .88rem;
+  transition: background .15s;
+}
+.pagination a:hover { background: var(--green-light); }
+.pagination .active span { background: var(--green); color: #fff; border-color: var(--green); }
+.pagination .disabled span { color: var(--gray); cursor: default; }
+
+/* ── Alert ── */
+.alert {
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+}
+.alert-error { background: #fdecea; color: var(--red); border: 1px solid #f5c6cb; }
+.alert-success { background: var(--green-light); color: var(--green-dark); border: 1px solid #c3e6cb; }
+
+/* ── Product image preview ── */
+.img-preview { max-width: 120px; max-height: 120px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+.img-preview-lg { max-width: 240px; max-height: 240px; }
+
+/* ── Filters bar ── */
+.filters { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.filters select, .filters input { padding: .45rem .75rem; border: 1px solid var(--border); border-radius: 6px; font-size: .9rem; }
+
+/* ── Stat numbers (dashboard-like header) ── */
+.page-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--green-dark); }

@@ -1,0 +1,30 @@
+<div class="card" style="max-width:600px">
+  <div class="card-header">
+    <h3>Edit: <%= product.name %></h3>
+    <a href="/admin/products/<%= product.id %>" class="btn btn-secondary btn-sm">← Back</a>
+  </div>
+  <form action="/admin/products/<%= product.id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Name</label>
+      <input class="form-control" type="text" name="name" required value="<%= product.name %>" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-control" name="description" required><%= product.description %></textarea>
+    </div>
+    <div class="form-group">
+      <label>Price (cents)</label>
+      <input class="form-control" type="number" name="price" min="0" required value="<%= product.price %>" />
+    </div>
+    <div class="form-group">
+      <label>Image <small style="color:#888">(leave empty to keep current)</small></label>
+      <% if (product.image) { %>
+        <div style="margin-bottom:.5rem">
+          <img src="<%= product.image %>" class="img-preview" alt="current" />
+        </div>
+      <% } %>
+      <input class="form-control" type="file" name="image" accept="image/*" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>

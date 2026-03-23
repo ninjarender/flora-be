@@ -1,0 +1,86 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Orders (<%= total %>)</h3>
+  </div>
+
+  <div class="filters">
+    <form method="GET" action="/admin/orders" style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+      <select name="status" class="form-control" style="width:auto">
+        <option value="">All statuses</option>
+        <% statuses.forEach(s => { %>
+          <option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      <% if (status) { %>
+        <a href="/admin/orders" class="btn btn-secondary btn-sm">Clear</a>
+      <% } %>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Recipient</th>
+          <th>Phone</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Total (cents)</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (orders.length === 0) { %>
+          <tr><td colspan="9" style="text-align:center;color:#888">No orders found</td></tr>
+        <% } %>
+        <% orders.forEach(o => { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><%= o.recipient %></td>
+            <td><%= o.phone %></td>
+            <td><a href="/admin/products/<%= o.product.id %>"><%= o.product.name %></a></td>
+            <td><%= o.quantity %></td>
+            <td><%= o.totalPrice %></td>
+            <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+            <td><%= new Date(o.createdAt).toLocaleDateString() %></td>
+            <td>
+              <a href="/admin/orders/<%= o.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (totalPages > 1) { %>
+    <ul class="pagination">
+      <li class="<%= page === 1 ? 'disabled' : '' %>">
+        <% if (page > 1) { %>
+          <a href="/admin/orders?status=<%= status || '' %>&page=<%= page - 1 %>">«</a>
+        <% } else { %>
+          <span>«</span>
+        <% } %>
+      </li>
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <li class="<%= i === page ? 'active' : '' %>">
+          <% if (i === page) { %>
+            <span><%= i %></span>
+          <% } else { %>
+            <a href="/admin/orders?status=<%= status || '' %>&page=<%= i %>"><%= i %></a>
+          <% } %>
+        </li>
+      <% } %>
+      <li class="<%= page === totalPages ? 'disabled' : '' %>">
+        <% if (page < totalPages) { %>
+          <a href="/admin/orders?status=<%= status || '' %>&page=<%= page + 1 %>">»</a>
+        <% } else { %>
+          <span>»</span>
+        <% } %>
+      </li>
+    </ul>
+  <% } %>
+</div>

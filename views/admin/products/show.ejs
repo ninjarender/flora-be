@@ -1,0 +1,39 @@
+<div class="card" style="max-width:640px">
+  <div class="card-header">
+    <h3><%= product.name %></h3>
+    <div style="display:flex;gap:.5rem">
+      <a href="/admin/products/<%= product.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+      <a href="/admin/products" class="btn btn-outline btn-sm">← Back</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.25rem">
+    <% if (product.image) { %>
+      <img
+        src="<%= product.image %>"
+        alt="<%= product.name %>"
+        style="max-width:320px;max-height:320px;width:100%;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;"
+      />
+    <% } else { %>
+      <div style="width:320px;height:200px;background:var(--green-light);border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:.9rem;flex-direction:column;gap:.5rem;">
+        <span style="font-size:2.5rem">🌸</span>
+        No image uploaded
+      </div>
+    <% } %>
+  </div>
+
+  <table>
+    <tr><th>ID</th><td><%= product.id %></td></tr>
+    <tr><th>Name</th><td><%= product.name %></td></tr>
+    <tr><th>Description</th><td><%= product.description %></td></tr>
+    <tr><th>Price</th><td><%= product.price %> cents (<%= (product.price / 100).toFixed(2) %> USD)</td></tr>
+    <tr><th>Created</th><td><%= new Date(product.createdAt).toLocaleString() %></td></tr>
+    <tr><th>Updated</th><td><%= new Date(product.updatedAt).toLocaleString() %></td></tr>
+  </table>
+
+  <div style="margin-top:1rem">
+    <form action="/admin/products/<%= product.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this product?')">
+      <button type="submit" class="btn btn-danger btn-sm">Delete Product</button>
+    </form>
+  </div>
+</div>

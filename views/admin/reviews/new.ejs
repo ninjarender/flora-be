@@ -1,0 +1,17 @@
+<div class="card" style="max-width:560px">
+  <div class="card-header">
+    <h3>New Review</h3>
+    <a href="/admin/reviews" class="btn btn-secondary btn-sm">← Back</a>
+  </div>
+  <form action="/admin/reviews" method="POST">
+    <div class="form-group">
+      <label>Name</label>
+      <input class="form-control" type="text" name="name" required value="<%= body.name || '' %>" />
+    </div>
+    <div class="form-group">
+      <label>Review</label>
+      <textarea class="form-control" name="review" required rows="5"><%= body.review || '' %></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Review</button>
+  </form>
+</div>

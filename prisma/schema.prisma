@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  login     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("admins")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Int
+  image       String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt     @map("updated_at")
+  orders      Order[]
+
+  @@map("products")
+}
+
+enum OrderStatus {
+  new
+  open
+  done
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  recipient  String
+  phone      String
+  address    String
+  notes      String?
+  status     OrderStatus @default(new)
+  quantity   Int
+  totalPrice Int         @map("total_price")
+  productId  Int         @map("product_id")
+  product    Product     @relation(fields: [productId], references: [id])
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt      @map("updated_at")
+
+  @@map("orders")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  name      String
+  review    String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt     @map("updated_at")
+
+  @@map("reviews")
+}

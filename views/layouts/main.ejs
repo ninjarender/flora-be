@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' — Flora Admin' : 'Flora Admin' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span>🌸</span> Flora Admin
+    </div>
+    <nav>
+      <a href="/admin/products" class="<%= currentPath && currentPath.startsWith('/admin/products') ? 'active' : '' %>">
+        🌺 Products
+      </a>
+      <a href="/admin/orders" class="<%= currentPath && currentPath.startsWith('/admin/orders') ? 'active' : '' %>">
+        📦 Orders
+      </a>
+      <a href="/admin/reviews" class="<%= currentPath && currentPath.startsWith('/admin/reviews') ? 'active' : '' %>">
+        ⭐ Reviews
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <form action="/admin/logout?_method=DELETE" method="POST">
+        <button type="submit">🚪 Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h2><%= typeof title !== 'undefined' ? title : '' %></h2>
+    </div>
+    <div class="page-body">
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <%- body %>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Reviews (<%= reviews.length %>)</h3>
+    <a href="/admin/reviews/new" class="btn btn-primary btn-sm">+ New Review</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Review</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (reviews.length === 0) { %>
+          <tr><td colspan="5" style="text-align:center;color:#888">No reviews yet</td></tr>
+        <% } %>
+        <% reviews.forEach(r => { %>
+          <tr>
+            <td><%= r.id %></td>
+            <td><%= r.name %></td>
+            <td style="max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><%= r.review %></td>
+            <td><%= new Date(r.createdAt).toLocaleDateString() %></td>
+            <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+              <a href="/admin/reviews/<%= r.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+              <form action="/admin/reviews/<%= r.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this review?')">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
