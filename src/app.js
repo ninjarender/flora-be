@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const ejsLayouts = require('express-ejs-layouts');
 const session = require('express-session');
 const methodOverride = require('method-override');
@@ -19,6 +20,24 @@ const apiBestsellersRouter = require('./routes/api/bestsellers');
 const apiOrdersRouter = require('./routes/api/orders');
 
 const app = express();
+
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS: origin "${origin}" is not allowed`));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../views'));
